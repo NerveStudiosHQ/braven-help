@@ -8,11 +8,47 @@ description: "Delegated gang membership with a hard slot ceiling, and strikes."
 Gang owners manage their own members within a slot limit you set, so you are not
 adding and removing roles for thirty gangs by hand.
 
-**Slots are a hard ceiling.** A gang cannot exceed the slots it has been given, and
-slots can be increased but never silently shrink below the members already in.
+Gang priority is a Discord role and a list of members. Braven never sends anything
+to your FiveM server; if your server reads priority, it reads it from Discord roles.
 
-One person belongs to one gang. Strikes against a gang are counted, expire on a
-schedule, and flag the gang when they cross your threshold.
+## Priority tiers
+
+A gang's role must be one of your **priority tiers** (up to 10, highest first),
+set with `/gangpriority tier add` or on the dashboard's Gang settings page. Only
+someone who could hand a role out themselves may list it, and a role with
+Administrator or Manage Roles can never be a tier. Managers then create gangs on
+listed tiers only.
+
+## Slots and members
+
+**Slots are a hard ceiling**, owner included. A gang cannot exceed the slots it has
+been given, and slots only go up: cutting them would mean choosing who to throw
+out. One person belongs to one gang. Owners add and remove their own members with
+`/prio`; managers can do it for any gang with the `gang:` option.
+
+The owner cannot be removed. Hand the gang to another member with
+`/gang transfer` first. When a member leaves the Discord server, their slot is
+freed. If the owner leaves, the gang stays and is flagged so you can hand it over.
+
+## Strikes
+
+A strike needs a reason, which is sent to the gang owner. Strikes expire after the
+days you choose, or your server's default expiry, or never. When a gang reaches
+your strike threshold, Braven posts one alert in the gang log (mentioning your
+alert role, if set). It never acts on its own: what happens next is your call.
+
+## The gang log
+
+Every gang change is posted to the log channel: gangs created, renamed, given
+slots, moved tier, handed over and deleted; members in, out and leaving; strikes
+given and voided; and threshold alerts.
+
+## On the dashboard
+
+Under **FiveM** in your server's dashboard: **Gangs** lists every gang and who is
+in which, **Gang strikes** is the server-wide strike log, **Gang settings** holds
+the tiers and rules, and **Gang activity** is the history. Open a gang to edit it,
+manage members and strikes, or fix its roles.
 
 ## Commands
 
@@ -22,7 +58,10 @@ Set up gang priority
 
 | Subcommand | What it does |
 | --- | --- |
-| `/gangpriority setup` | Who may create gangs, and where activity is logged |
+| `/gangpriority setup` | Who manages gangs, where changes are posted, and the strike rules |
+| `/gangpriority view` | Show the gang settings |
+| `/gangpriority tier add` | List a role as a priority tier, below the others |
+| `/gangpriority tier remove` | Take a role off the priority tiers |
 
 ### `/gang`
 
@@ -30,11 +69,13 @@ Create and manage gangs
 
 | Subcommand | What it does |
 | --- | --- |
-| `/gang create` | Create a gang and hand it to an owner |
+| `/gang create` | Create a gang on a priority tier and hand it to an owner |
 | `/gang lookup` | Show a gang, its members and its strikes |
 | `/gang list` | Every gang in this server |
-| `/gang upgrade` | Give a gang more slots, or a different tier role |
-| `/gang delete` | Delete a gang and take the role back |
+| `/gang upgrade` | Give a gang more slots, or a different priority tier |
+| `/gang rename` | Rename a gang |
+| `/gang transfer` | Hand a gang to another of its members |
+| `/gang delete` | Delete a gang and take its tier role back |
 
 ### `/prio`
 
@@ -42,8 +83,8 @@ Gang owners: hand priority to your members
 
 | Subcommand | What it does |
 | --- | --- |
-| `/prio add` | Give someone priority |
-| `/prio remove` | Take priority back |
+| `/prio add` | Give someone a slot in your gang |
+| `/prio remove` | Take a slot back |
 
 ### `/strike`
 
@@ -51,6 +92,6 @@ Strikes against a gang
 
 | Subcommand | What it does |
 | --- | --- |
-| `/strike add` | Strike a gang. The reason is shown to them. |
+| `/strike add` | Strike a gang. The gang owner is told the reason. |
 | `/strike remove` | Void a strike |
 | `/strike view` | Show a gang’s strikes |

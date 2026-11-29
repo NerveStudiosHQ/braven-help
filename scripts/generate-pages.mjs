@@ -168,6 +168,17 @@ about the tickets opened from it.
 | **Support roles** | Who can see these tickets, on top of the panel's roles. |
 | **Opening message** | The first thing posted inside the ticket. |
 | **Intake form** | A [form](/docs/tickets/forms) the member fills in first. |
+| **Open tickets per member** | \`0\` inherits the panel's limit. Set it to cap this one option on its own. |
+
+## Editing one
+
+Open the panel in the builder, go to **Options**, and click the option you want.
+Everything above is editable in place, and the arrows beside each one change the
+order members see them in.
+
+Editing never changes an option's ID, which is what the buttons on an already-posted
+panel point at — so renaming an option does not break a panel you posted last year.
+Deleting and re-adding one *would*, which is why editing exists.
 
 ## How support roles stack
 
@@ -701,11 +712,47 @@ management leaderboard.`,
     body: `Gang owners manage their own members within a slot limit you set, so you are not
 adding and removing roles for thirty gangs by hand.
 
-**Slots are a hard ceiling.** A gang cannot exceed the slots it has been given, and
-slots can be increased but never silently shrink below the members already in.
+Gang priority is a Discord role and a list of members. Braven never sends anything
+to your FiveM server; if your server reads priority, it reads it from Discord roles.
 
-One person belongs to one gang. Strikes against a gang are counted, expire on a
-schedule, and flag the gang when they cross your threshold.`,
+## Priority tiers
+
+A gang's role must be one of your **priority tiers** (up to 10, highest first),
+set with \`/gangpriority tier add\` or on the dashboard's Gang settings page. Only
+someone who could hand a role out themselves may list it, and a role with
+Administrator or Manage Roles can never be a tier. Managers then create gangs on
+listed tiers only.
+
+## Slots and members
+
+**Slots are a hard ceiling**, owner included. A gang cannot exceed the slots it has
+been given, and slots only go up: cutting them would mean choosing who to throw
+out. One person belongs to one gang. Owners add and remove their own members with
+\`/prio\`; managers can do it for any gang with the \`gang:\` option.
+
+The owner cannot be removed. Hand the gang to another member with
+\`/gang transfer\` first. When a member leaves the Discord server, their slot is
+freed. If the owner leaves, the gang stays and is flagged so you can hand it over.
+
+## Strikes
+
+A strike needs a reason, which is sent to the gang owner. Strikes expire after the
+days you choose, or your server's default expiry, or never. When a gang reaches
+your strike threshold, Braven posts one alert in the gang log (mentioning your
+alert role, if set). It never acts on its own: what happens next is your call.
+
+## The gang log
+
+Every gang change is posted to the log channel: gangs created, renamed, given
+slots, moved tier, handed over and deleted; members in, out and leaving; strikes
+given and voided; and threshold alerts.
+
+## On the dashboard
+
+Under **FiveM** in your server's dashboard: **Gangs** lists every gang and who is
+in which, **Gang strikes** is the server-wide strike log, **Gang settings** holds
+the tiers and rules, and **Gang activity** is the history. Open a gang to edit it,
+manage members and strikes, or fix its roles.`,
   },
   {
     path: "engagement/announcements.mdx",
@@ -791,6 +838,17 @@ busy channel does not turn into a bot conversation.`,
     commands: ["subscribe", "plan", "referral"],
     body: `\`/subscribe\` gives you a checkout link for this server. Billing is **per server** —
 each one is subscribed separately.
+
+## Prices
+
+| Plan | Price |
+| --- | --- |
+| Free | Free forever, no card |
+| Pro | $10 a month per server |
+| Elite | $25 a month per server |
+
+Both paid plans are billed monthly and can be cancelled any time. There is no
+yearly plan.
 
 ## Managing an existing subscription
 
